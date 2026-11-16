@@ -1,0 +1,10 @@
+from flask import jsonify
+
+def register_error_handlers(app):
+    @app.errorhandler(404)
+    def not_found(_error):
+        return jsonify(error="Not found"), 404
+    @app.errorhandler(500)
+    def internal_error(error):
+        app.logger.error("Request failed: %s", error)
+        return jsonify(error="An internal error occurred"), 500

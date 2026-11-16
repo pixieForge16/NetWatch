@@ -1,0 +1,64 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# NETWATCH generated build output
+build/
+dist/NETWATCH/
+*.spec.bak
+
+# SQLite databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqlite-journal
+
+# Runtime logs and generated log directories
+*.log
+*.log.*
+logs/
+log/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Windows and macOS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# IDE/editor state and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.temp
+*~
+
+# Project scaffold placeholder
+scaffold_tmp.py
+
+# Private project specification and backup files
+NETWATCH_SPEC.md
+*.bak
+*.backup

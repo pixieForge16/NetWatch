@@ -1,0 +1,2 @@
+# Optional dependency for direct ARP discovery; Windows fallback works without this package.
+scapy==2.6.1
