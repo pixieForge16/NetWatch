@@ -49,6 +49,22 @@ Run the build script from PowerShell:
 
 `build.bat` installs the pinned application, optional discovery, test, and packaging dependencies from `requirements.txt`, `requirements-discovery.txt`, `requirements-dev.txt`, and `requirements-build.txt`; runs the test suite; and builds the one-folder app at `dist\NETWATCH\NETWATCH.exe`. The `dist/NETWATCH/` directory is generated output and should not be committed; rebuild it from the source using `build.bat`. `clean.bat` removes generated `build/` and `dist/NETWATCH/` outputs without removing `.venv` or per-user application data.
 
+## Build the Windows installer
+
+First build the application folder as described above. Install Inno Setup 6 or 7 separately, then run:
+
+```powershell
+.\build_installer.bat
+```
+
+The script does not download or install Inno Setup. If `ISCC.exe` is missing, install Inno Setup 6 or 7 from [jrsoftware.org](https://jrsoftware.org/isinfo.php) and retry. A successful build creates `dist\installer\NETWATCH-Setup.exe`; this installer output is generated and should not be committed.
+
+## Install, launch, and uninstall
+
+Run `dist\installer\NETWATCH-Setup.exe` and follow the per-user setup wizard. NETWATCH installs under `%LOCALAPPDATA%\Programs\NETWATCH`; administrator privileges are not requested. Setup creates a Start Menu shortcut, offers an optional Desktop shortcut, and offers to launch NETWATCH when setup finishes. You can later launch it from either shortcut or Windows Installed Apps.
+
+To remove NETWATCH, open **Settings → Apps → Installed apps**, select NETWATCH, and choose **Uninstall**. Uninstall removes the program files and shortcuts but preserves `%LOCALAPPDATA%\NETWATCH`, including the database, logs, settings, and history. Installing a later version in the same Windows user account reuses that data directory.
+
 ## Local data and privacy
 
 NETWATCH stores `netwatch.sqlite3` and rotating `netwatch.log` under `%LOCALAPPDATA%\NETWATCH`. These files are local runtime data and should not be added to source control. The application binds its local web server to loopback only.

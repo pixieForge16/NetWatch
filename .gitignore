@@ -16,6 +16,8 @@ __pycache__/
 # NETWATCH generated build output
 build/
 dist/NETWATCH/
+dist/installer/
+innosetup-*-x64.exe
 *.spec.bak
 
 # SQLite databases and backups
